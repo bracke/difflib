@@ -1,0 +1,22 @@
+with "config/difflib_tests_config.gpr";
+with "aunit.gpr";
+with "difflib.gpr";
+
+project Difflib_Tests is
+
+   for Source_Dirs use ("src/");
+   for Object_Dir use "obj/" & Difflib_Tests_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("difflib_tests.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        Difflib_Tests_Config.Ada_Compiler_Switches & ("-gnat2022", "-gnatyM120", "-gnatX", "-gnatwu");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");
+   end Binder;
+
+end Difflib_Tests;

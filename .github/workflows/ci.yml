@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      ALIRE_NONINTERACTIVE: "true"
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15-intel is deliberate: gnat_native=15.2.1 is pinned through
+        # Alire and is not available for the arm64 macOS runner.
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
+    steps:
+      - name: Check out difflib
+        uses: actions/checkout@v7
+        with:
+          path: difflib
+
+      - name: Set up Alire
+        uses: alire-project/setup-alire@v6
+        with:
+          toolchain: gnat_native=15.2.1 gprbuild=25.0.1
+
+      - name: Raise Alire solver timeout so slow runners get a complete solution
+        shell: bash
+        run: alr settings --global --set solver.timeout 600
+
+      - name: Build library
+        working-directory: difflib
+        shell: bash
+        run: alr --non-interactive build
+
+      - name: Build and run the test suite
+        # A hang fails this step with its name, not the whole job.
+        timeout-minutes: 20
+        working-directory: difflib/tests
+        shell: bash
+        run: |
+          alr --non-interactive build
+          if [ -f bin/difflib_tests.exe ]; then
+            ./bin/difflib_tests.exe
+          else
+            ./bin/difflib_tests
+          fi

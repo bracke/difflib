@@ -1,0 +1,27 @@
+name = "difflib_tests"
+description = "Test suite for the difflib crate"
+version = "0.1.0-dev"
+
+authors = ["Bent Bracke"]
+maintainers = ["Bent Bracke <bent@bracke.dk>"]
+maintainers-logins = ["bracke"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = ""
+tags = ["tests"]
+
+executables = ["difflib_tests"]
+
+[[depends-on]]
+gnat_native = "=15.2.1"
+
+[[depends-on]]
+difflib = "*"
+
+[[depends-on]]
+aunit = "^26.0.0"
+
+[[pins]]
+difflib = { path = ".." }
+
+[build-profiles]
+"*" = "development"

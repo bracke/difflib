@@ -1,0 +1,24 @@
+name = "difflib"
+description = "Line diff of two texts: a native Ada port of git's xdiff"
+version = "0.1.0-dev"
+
+authors = ["Bent Bracke"]
+maintainers = ["Bent Bracke <bent@bracke.dk>"]
+maintainers-logins = ["bracke"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = "https://github.com/bracke/difflib"
+long-description = "difflib finds the changed lines between two texts with git's own algorithms (Myers, minimal, patience, histogram, change compaction and the indent heuristic), in Ada with no C library. Texts in, changed line ranges out: it reads no file and knows no repository."
+tags = ["diff", "text", "myers", "git"]
+
+[[depends-on]]
+gnat_native = "=15.2.1"
+
+[build-profiles]
+"*" = "development"
+
+# `alr test` builds the AUnit suite (tests/) and runs it, failing when a test
+# fails.
+[[actions]]
+type = "test"
+directory = "tests"
+command = ["alr", "--non-interactive", "run", "difflib_tests"]

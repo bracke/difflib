@@ -1,0 +1,9 @@
+obj/
+lib/
+alire/
+config/
+bin/
+tests/obj/
+tests/bin/
+tests/alire/
+tests/config/
